@@ -68,8 +68,6 @@ Notes & next steps
 - For production, move model inference out of the notebook to a lightweight backend service and call it via a REST endpoint. Export the JSON directly from the backend after inference.
 - Consider caching or downsampling long time series for efficient frontend rendering and paging/tiling for very long audio.
 
-License
-- Add your preferred license here (MIT/Apache-2.0/etc.).
 
 Contact
 - Open an issue or PR on the repository if something needs improvement.
