@@ -34,6 +34,20 @@ How it works
  - Sliding-window: overlapped short windows (e.g., 0.5s window, 0.1s hop) producing a high-resolution time series suitable for ECG-like visualization.
 - Post-processing: low-pass filtering (Butterworth) and Savitzky-Golay smoothing are applied to create smooth ECG-like traces.
 
+### Valence (definition & interpretation)
+
+- **Definition:** Valence is the emotional polarity dimension that indicates how pleasant/positive or unpleasant/negative an utterance sounds. The notebook plots a continuous valence trace over time for each speaker.
+- **How it's obtained:** The notebook runs a pretrained wav2vec2 emotion model on overlapped short audio windows. For each window the model returns a continuous `[valence, arousal]` prediction; we extract the valence component, then apply the optional low-pass filtering and smoothing before saving it to `speakers[<id>].v` (raw per-window outputs are available in `logits_windows`/`meta`).
+- **Interpretation:** Higher valence values indicate more positive/pleasant vocal affect (e.g., happiness, pleasantness); lower values indicate more negative/unpleasant affect (e.g., sadness, anger); values near zero are neutral or emotionally ambiguous.
+- **Scale & categorization:** Numeric range and calibration depend on the model and preprocessing. Check `meta` and `logits_windows` in `sentiment_graph_data.json` for the model-scale. If you need simple categorical labels, a common approach is to map valence>0 → positive, valence≈0 → neutral, valence<0 → negative, but you should calibrate thresholds for your data and model.
+
+### Arousal (definition & interpretation)
+
+- **Definition:** Arousal (activation) measures the emotional intensity or energy level of an utterance — how activated/excited versus calm/suppressed the voice sounds.
+- **How it's obtained:** The pretrained wav2vec2 emotion model returns a continuous `[valence, arousal]` prediction for each analysis window. The arousal component is the second value; per-window raw outputs are available in `logits_windows` and can be saved per-speaker (for example as `speakers[<id>].a`) if desired. By default the notebook focuses on saving `speakers[<id>].v` (valence) while retaining raw logits for reproducibility.
+- **Interpretation:** Higher arousal indicates increased intensity or activation (e.g., excitement, agitation, anger); lower arousal indicates low-energy or calm states (e.g., relaxed, sleepy, subdued).
+- **Why we don't plot it as the main trace:** Arousal describes intensity, not emotional polarity — it doesn't tell you whether the emotion is positive or negative. Plotting a single ECG-like trace for arousal alone would show how energetic the speech is but not what kind of affect it represents. For clear polarity visualization we plot valence; arousal is preserved in the JSON (or can be exported) for combined analyses (e.g., dual-axis plots, color/opacity overlays, or 2D valence–arousal scatter plots).
+
 Output format (for backend/frontend)
 - The notebook writes `sentiment_graph_data.json` containing:
   - `meta`: metadata (model name, sampling rates, window/hop sizes, filter params)
