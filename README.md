@@ -31,9 +31,7 @@ jupyter lab  # or jupyter notebook
 How it works
 - The notebook loads `test.wav` (resampled to 16 kHz) and a diarization JSON describing speaker segments.
 - It uses a pretrained model (`audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim`) to predict continuous `[valence, arousal]` per input window.
-- Two modes:
-  - Segment-level: one valence per diarization segment (simple, piecewise-constant plot).
-  - Sliding-window: overlapped short windows (e.g., 0.5s window, 0.1s hop) producing a high-resolution time series suitable for ECG-like visualization.
+ - Sliding-window: overlapped short windows (e.g., 0.5s window, 0.1s hop) producing a high-resolution time series suitable for ECG-like visualization.
 - Post-processing: low-pass filtering (Butterworth) and Savitzky-Golay smoothing are applied to create smooth ECG-like traces.
 
 Output format (for backend/frontend)
