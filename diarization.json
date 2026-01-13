@@ -1,0 +1,87 @@
+[
+  {
+    "speaker": "SPEAKER_02",
+    "start_time": 0.99,
+    "end_time": 12.15
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start_time": 11.72,
+    "end_time": 18.01
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start_time": 18.23,
+    "end_time": 29.79
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start_time": 19.55,
+    "end_time": 20.01
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 20.01,
+    "end_time": 20.03
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 22.5,
+    "end_time": 23.01
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 26.41,
+    "end_time": 26.99
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start_time": 30.09,
+    "end_time": 57.0
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 34.39,
+    "end_time": 34.76
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 36.97,
+    "end_time": 37.9
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 39.79,
+    "end_time": 40.26
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 43.03,
+    "end_time": 43.56
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 44.34,
+    "end_time": 44.63
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 47.19,
+    "end_time": 48.45
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 48.99,
+    "end_time": 49.77
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 50.21,
+    "end_time": 50.98
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start_time": 52.11,
+    "end_time": 52.91
+  }
+]
